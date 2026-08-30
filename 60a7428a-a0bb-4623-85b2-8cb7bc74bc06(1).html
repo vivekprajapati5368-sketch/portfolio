@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Nandu 🌙💕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --midnight:#0b1130;
+    --deep-purple:#221a45;
+    --purple-2:#33265f;
+    --purple-3:#3d2a63;
+    --rose:#ff7fa3;
+    --gold:#f4d58d;
+    --cream:#f8f3ea;
+    --glow:#ffd9e6;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:var(--midnight);
+    color:var(--cream);
+    overflow-x:hidden;
+    cursor:none;
+  }
+  h1,h2,h3{font-family:'Playfair Display',serif; margin:0;}
+  .script{font-family:'Great Vibes',cursive;}
+  @media (hover:none){ body{cursor:auto;} }
+
+  /* ---------- CUSTOM CURSOR ---------- */
+  #cursor-dot{
+    position:fixed;width:8px;height:8px;border-radius:50%;background:var(--rose);
+    pointer-events:none;z-index:9999;transform:translate(-50%,-50%);
+    box-shadow:0 0 10px 3px rgba(255,127,163,.6);transition:transform .1s ease;
+  }
+
+  /* ---------- AURORA BACKGROUND ---------- */
+  #aurora{position:fixed;inset:0;z-index:-2;
+    background:linear-gradient(120deg,var(--midnight),var(--purple-2),var(--purple-3),var(--midnight));
+    background-size:400% 400%;animation:aurora-shift 22s ease infinite;
+  }
+  @keyframes aurora-shift{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+  }
+
+  /* ---------- STARFIELD ---------- */
+  #stars{position:fixed;inset:0;z-index:-1;overflow:hidden;}
+  .star{position:absolute;background:#fff;border-radius:50%;opacity:.8;animation:twinkle 3s infinite ease-in-out;}
+  @keyframes twinkle{0%,100%{opacity:.15;}50%{opacity:1;}}
+  .shooting-star{position:absolute;width:2px;height:2px;background:linear-gradient(90deg,#fff,transparent);border-radius:50%;opacity:0;filter:drop-shadow(0 0 6px #fff);}
+  @keyframes shoot{
+    0%{transform:translate(0,0) rotate(-35deg);opacity:0;width:2px;}
+    5%{opacity:1;}
+    15%{opacity:0;}
+    100%{transform:translate(-500px,320px) rotate(-35deg);opacity:0;}
+  }
+  .moon{
+    position:fixed;top:6%;right:8%;width:58px;height:52px;z-index:-1;
+    filter:drop-shadow(0 0 20px rgba(201,182,255,.55)) drop-shadow(0 0 42px rgba(143,217,255,.32));
+    animation:moon-glow 4s ease-in-out infinite, moon-beat 1.8s ease-in-out infinite;
+    animation-delay:0s, 2.4s;
+  }
+  .moon::before, .moon::after{
+    content:'';position:absolute;top:0;width:30px;height:46px;
+    border-radius:30px 30px 0 0;
+    background:radial-gradient(circle at 35% 30%,#fef6ff,#c9b6ff 55%,#8fd9ff 100%);
+  }
+  .moon::before{left:29px;transform:rotate(-45deg);transform-origin:0 100%;}
+  .moon::after{left:0;transform:rotate(45deg);transform-origin:100% 100%;}
+  @keyframes moon-glow{
+    0%,100%{filter:drop-shadow(0 0 20px rgba(201,182,255,.55)) drop-shadow(0 0 42px rgba(143,217,255,.32));}
+    50%{filter:drop-shadow(0 0 30px rgba(201,182,255,.75)) drop-shadow(0 0 60px rgba(143,217,255,.48));}
+  }
+  @keyframes moon-beat{
+    0%,100%{transform:scale(1);}
+    14%{transform:scale(1.06);}
+    28%{transform:scale(1);}
+    42%{transform:scale(1.1);}
+    70%{transform:scale(1);}
+  }
+
+  /* ---------- ENVELOPE INTRO ---------- */
+  #envelope-screen{
+    position:fixed;inset:0;z-index:200;background:var(--midnight);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+    transition:opacity .8s ease, visibility .8s ease;
+  }
+  #envelope-screen.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+  .envelope{width:180px;height:120px;position:relative;cursor:pointer;filter:drop-shadow(0 10px 30px rgba(255,127,163,.35));}
+  .env-body{position:absolute;inset:0;background:linear-gradient(135deg,#3d2a63,#221a45);border-radius:6px;}
+  .env-flap{
+    position:absolute;top:0;left:0;width:100%;height:60%;
+    background:linear-gradient(135deg,var(--rose),#c86b8f);
+    clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;
+    transition:transform .6s ease;
+    z-index:2;
+  }
+  .envelope.open .env-flap{transform:rotateX(180deg);}
+  .env-seal{
+    position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);
+    width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9a8,var(--gold));
+    display:flex;align-items:center;justify-content:center;font-size:1rem;z-index:3;
+    box-shadow:0 0 10px rgba(244,213,141,.7);
+  }
+  .env-hint{font-size:.85rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);opacity:.85;animation:bob 2s infinite;}
+  .env-title{font-family:'Great Vibes',cursive;font-size:2.2rem;color:var(--rose);}
+
+  section{position:relative;z-index:1;min-height:100vh;padding:70px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease;}
+  .reveal.in-view{opacity:1;transform:translateY(0);}
+
+  /* ---------- FAIRY LIGHTS ---------- */
+  .garland{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;max-width:820px;margin:0 auto;padding-top:10px;position:relative;z-index:2;}
+  .bulb{
+    width:13px;height:17px;border-radius:50% 50% 60% 60%;
+    opacity:.22;animation:light-up 1.8s infinite ease-in-out;
+  }
+  .bulb.c1{background:var(--gold);color:var(--gold);box-shadow:0 0 4px 2px rgba(244,213,141,.3);}
+  .bulb.c2{background:var(--rose);color:var(--rose);box-shadow:0 0 4px 2px rgba(255,127,163,.3);}
+  .bulb.c3{background:#c9b6ff;color:#c9b6ff;box-shadow:0 0 4px 2px rgba(201,182,255,.3);}
+  .bulb.c4{background:#8fd9ff;color:#8fd9ff;box-shadow:0 0 4px 2px rgba(143,217,255,.3);}
+  @keyframes light-up{
+    0%,78%,100%{opacity:.22; box-shadow:0 0 4px 1px currentColor;}
+    90%{opacity:1; box-shadow:0 0 16px 6px currentColor,0 0 30px 10px currentColor;}
+  }
+  .garland-wire{position:relative;width:100%;max-width:820px;margin:0 auto 34px;}
+  .garland-wire::before{
+    content:'';position:absolute;top:8px;left:2%;right:2%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(244,213,141,.3),rgba(244,213,141,.3),transparent);
+  }
+  .light-spark{position:fixed;pointer-events:none;z-index:2;border-radius:50%;animation:spark-fall linear forwards;}
+  @keyframes spark-fall{
+    0%{opacity:0; transform:translateY(0) scale(0.6);}
+    15%{opacity:1;}
+    100%{opacity:0; transform:translateY(70px) scale(0.2);}
+  }
+
+  /* ---------- HERO ---------- */
+  #hero{gap:2px;}
+  .hero-glow{
+    position:absolute;top:56%;left:50%;width:420px;height:420px;
+    transform:translate(-50%,-50%) scale(1);
+    background:radial-gradient(circle, rgba(255,127,163,.22), rgba(255,127,163,.06) 45%, transparent 72%);
+    filter:blur(6px);z-index:-1;border-radius:50%;pointer-events:none;
+    animation:glow-heartbeat 1.8s ease-in-out infinite;
+  }
+  @keyframes glow-heartbeat{
+    0%,100%{opacity:.5; transform:translate(-50%,-50%) scale(1);}
+    14%{opacity:.75; transform:translate(-50%,-50%) scale(1.06);}
+    28%{opacity:.5; transform:translate(-50%,-50%) scale(1);}
+    42%{opacity:.85; transform:translate(-50%,-50%) scale(1.12);}
+    70%{opacity:.5; transform:translate(-50%,-50%) scale(1);}
+  }
+  .hero-name{
+    font-size:clamp(3.2rem,10vw,7rem);
+    color:var(--rose);
+    text-shadow:0 0 12px rgba(255,127,163,.7), 0 0 30px rgba(255,127,163,.4);
+    animation:glow-pulse 2.6s ease-in-out infinite;
+    position:relative;z-index:1;
+  }
+  @keyframes glow-pulse{
+    0%,100%{text-shadow:0 0 10px rgba(255,127,163,.6), 0 0 26px rgba(255,127,163,.35);}
+    50%{text-shadow:0 0 22px rgba(255,217,230,.95), 0 0 55px rgba(255,127,163,.7);}
+  }
+  .hero-sub{letter-spacing:6px;font-size:.8rem;text-transform:uppercase;color:var(--gold);margin-bottom:14px;opacity:.9;position:relative;z-index:1;}
+  .hero-wish{font-size:clamp(1.6rem,4vw,2.6rem);font-weight:600;margin-top:14px;color:var(--cream);position:relative;z-index:1;}
+  #typed-line{
+    font-size:clamp(1rem,2.4vw,1.25rem);color:var(--glow);opacity:.9;margin-top:14px;min-height:1.6em;
+    font-style:italic;
+  }
+  #typed-line::after{content:'|';animation:blink 1s infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  .date-badge{
+    margin-top:26px;padding:12px 28px;border:1px solid rgba(244,213,141,.5);border-radius:40px;
+    background:rgba(255,255,255,.04);backdrop-filter:blur(4px);font-size:1rem;letter-spacing:1px;
+  }
+  .date-badge b{color:var(--gold);}
+  #countdown-text{display:block;margin-top:6px;font-size:.85rem;color:var(--glow);opacity:.85;}
+  .scroll-cue{margin-top:50px;font-size:.8rem;letter-spacing:2px;opacity:.6;animation:bob 2s infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
+
+  /* floating hearts */
+  .heart{position:fixed;bottom:-40px;font-size:1.4rem;color:var(--rose);opacity:.8;z-index:0;animation:float-up linear infinite;pointer-events:none;}
+  @keyframes float-up{
+    0%{transform:translateY(0) translateX(0) rotate(0deg);opacity:0;}
+    10%{opacity:.9;}
+    100%{transform:translateY(-110vh) translateX(var(--drift,20px)) rotate(360deg);opacity:0;}
+  }
+  .click-heart{position:fixed;pointer-events:none;z-index:9998;font-size:1.2rem;animation:pop-fade .8s ease forwards;}
+  @keyframes pop-fade{0%{opacity:1;transform:translateY(0) scale(1);}100%{opacity:0;transform:translateY(-60px) scale(1.4);}}
+
+  /* ---------- SECTION TITLES ---------- */
+  .section-title{font-size:clamp(1.8rem,5vw,2.8rem);color:var(--gold);margin-bottom:8px;}
+  .section-sub{font-size:.95rem;color:var(--cream);opacity:.75;max-width:520px;margin-bottom:36px;}
+
+  /* ---------- BUTTONS ---------- */
+  .upload-btn,.ghost-btn,.love-btn{
+    font-family:'Poppins';cursor:pointer;letter-spacing:.5px;
+  }
+  .upload-btn{
+    background:linear-gradient(135deg,var(--rose),#c86b8f);
+    border:none;color:#fff;padding:13px 26px;border-radius:30px;font-weight:500;
+    font-size:.9rem;box-shadow:0 6px 18px rgba(255,127,163,.35);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .upload-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,127,163,.5);}
+  #photoInput,#puzzleInput,#audioInput{display:none;}
+
+  /* ---------- PHOTO FRAME GALLERY ---------- */
+  .gallery-string{position:relative;width:100%;max-width:1000px;margin-top:46px;}
+  .gallery-line{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(244,213,141,.5),transparent);}
+  .gallery{display:flex;flex-wrap:wrap;justify-content:center;gap:30px 26px;margin-top:26px;}
+  .polaroid{
+    background:#fdf9f0;padding:12px 12px 34px;border-radius:4px;width:170px;
+    box-shadow:0 14px 26px rgba(0,0,0,.45);
+    transform:rotate(var(--tilt,-4deg));
+    animation:sway 5s ease-in-out infinite;
+    position:relative;
+  }
+  .polaroid::before{
+    content:'';position:absolute;top:-10px;left:50%;transform:translateX(-50%);
+    width:14px;height:14px;background:radial-gradient(circle at 30% 30%,#ffe9a8,var(--gold));
+    border-radius:50%;box-shadow:0 0 8px rgba(244,213,141,.8);
+  }
+  @keyframes sway{0%,100%{transform:rotate(var(--tilt,-4deg));}50%{transform:rotate(calc(var(--tilt,-4deg) * -1));}}
+  .polaroid img{width:100%;height:150px;object-fit:cover;display:block;border-radius:2px;}
+  .polaroid figcaption{margin-top:10px;font-size:.75rem;text-align:center;color:#5a4a3a;font-style:italic;}
+  .placeholder-card{
+    width:170px;height:196px;border:2px dashed rgba(244,213,141,.4);border-radius:8px;
+    display:flex;align-items:center;justify-content:center;color:rgba(248,243,234,.5);font-size:.8rem;padding:14px;text-align:center;
+  }
+
+  /* ---------- PUZZLE ---------- */
+  .puzzle-wrap{display:flex;flex-direction:column;align-items:center;gap:20px;}
+  .puzzle-board{
+    position:relative;width:min(78vw,320px);height:min(78vw,320px);
+    border-radius:14px;overflow:hidden;box-shadow:0 0 0 6px rgba(244,213,141,.25), 0 20px 50px rgba(0,0,0,.5);
+    background:var(--deep-purple);
+  }
+  .tile{
+    position:absolute;width:calc(100%/3 - 4px);height:calc(100%/3 - 4px);margin:2px;
+    background-size:300% 300%;border-radius:6px;cursor:pointer;
+    transition:transform .28s cubic-bezier(.4,1.4,.6,1);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);
+    background-color:#3a2d63;
+  }
+  .tile.blank{visibility:hidden;}
+  .puzzle-controls{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+  .ghost-btn{
+    background:transparent;border:1px solid rgba(244,213,141,.5);color:var(--gold);
+    padding:10px 22px;border-radius:26px;font-size:.85rem;
+    transition:background .2s ease;
+  }
+  .ghost-btn:hover{background:rgba(244,213,141,.12);}
+  .puzzle-msg{min-height:26px;font-size:.9rem;color:var(--glow);opacity:.9;}
+  .reveal-card{
+    max-width:420px;margin-top:10px;padding:24px 28px;border-radius:16px;
+    background:rgba(255,255,255,.05);border:1px solid rgba(244,213,141,.4);
+    box-shadow:0 0 40px rgba(255,127,163,.25);
+    display:none;
+  }
+  .reveal-card.show{display:block;animation:pop-in .5s ease;}
+  @keyframes pop-in{0%{opacity:0;transform:scale(.85);}100%{opacity:1;transform:scale(1);}}
+  .reveal-card p{font-size:1.05rem;line-height:1.6;color:var(--cream);}
+  .reveal-card .script{font-size:1.8rem;color:var(--rose);display:block;margin-top:8px;}
+
+  /* ---------- MEMORY MATCH GAME ---------- */
+  .memory-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+    width:min(90vw,360px);margin:0 auto;
+  }
+  .memory-card{
+    position:relative;aspect-ratio:1/1;cursor:pointer;perspective:600px;
+  }
+  .memory-card-inner{
+    position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;
+  }
+  .memory-card.flipped .memory-card-inner, .memory-card.matched .memory-card-inner{transform:rotateY(180deg);}
+  .memory-face{
+    position:absolute;inset:0;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    backface-visibility:hidden;font-size:1.7rem;
+  }
+  .memory-front{background:linear-gradient(135deg,#3a2d63,#241b4a);border:1px solid rgba(244,213,141,.35);}
+  .memory-front::after{content:'💫';opacity:.5;font-size:1.2rem;}
+  .memory-back{background:rgba(255,255,255,.06);border:1px solid rgba(255,127,163,.5);transform:rotateY(180deg);}
+  .memory-card.matched .memory-back{background:rgba(255,127,163,.18);box-shadow:0 0 14px rgba(255,127,163,.5);}
+  .memory-stats{display:flex;gap:24px;font-size:.85rem;color:var(--glow);opacity:.85;margin-top:6px;}
+  .memory-msg{min-height:24px;font-size:.9rem;color:var(--gold);margin-top:4px;}
+
+  /* ---------- CATCH THE HEARTS GAME ---------- */
+  .catch-stage{
+    position:relative;width:min(90vw,420px);height:340px;margin:0 auto;overflow:hidden;
+    border-radius:16px;border:1px solid rgba(244,213,141,.3);
+    background:radial-gradient(circle at 50% 0%, rgba(255,127,163,.08), rgba(11,17,48,.4));
+  }
+  .catch-item{position:absolute;top:-30px;font-size:1.6rem;cursor:pointer;user-select:none;animation:catch-fall linear forwards;}
+  @keyframes catch-fall{ to{ transform:translateY(380px); } }
+  .catch-hud{display:flex;justify-content:center;gap:26px;font-size:.9rem;color:var(--glow);margin-top:14px;}
+  .catch-hud b{color:var(--gold);}
+  .catch-overlay{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    background:rgba(11,17,48,.75);text-align:center;padding:20px;
+  }
+  .catch-overlay p{max-width:280px;font-size:.95rem;color:var(--cream);}
+
+  /* ---------- LOVE QUIZ ---------- */
+  .quiz-card{
+    max-width:440px;width:100%;margin:0 auto;padding:28px 26px;border-radius:18px;
+    background:rgba(255,255,255,.04);border:1px solid rgba(244,213,141,.3);
+  }
+  .quiz-progress{font-size:.78rem;letter-spacing:1px;color:var(--gold);opacity:.8;margin-bottom:10px;text-transform:uppercase;}
+  .quiz-question{font-size:1.15rem;color:var(--cream);margin-bottom:18px;min-height:2.4em;}
+  .quiz-options{display:flex;flex-direction:column;gap:10px;}
+  .quiz-option{
+    padding:12px 18px;border-radius:12px;border:1px solid rgba(244,213,141,.35);
+    background:rgba(255,255,255,.03);color:var(--cream);font-family:'Poppins';font-size:.92rem;
+    cursor:pointer;text-align:left;transition:background .2s ease, border-color .2s ease;
+  }
+  .quiz-option:hover{background:rgba(255,127,163,.1);}
+  .quiz-option.correct{background:rgba(150,255,180,.15);border-color:rgba(150,255,180,.6);}
+  .quiz-option.wrong{background:rgba(255,127,163,.15);border-color:rgba(255,127,163,.6);}
+  .quiz-option[disabled]{cursor:default;pointer-events:none;}
+  .quiz-result{
+    max-width:440px;margin:20px auto 0;padding:26px;border-radius:18px;text-align:center;
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,127,163,.4);
+  }
+  .quiz-result .score{font-size:1.4rem;color:var(--gold);margin-bottom:8px;}
+  .quiz-result p{color:var(--cream);font-size:1rem;line-height:1.6;}
+
+  /* ---------- SCRATCH CARD ---------- */
+  .scratch-wrap{
+    position:relative;width:min(90vw,380px);height:220px;margin:0 auto;border-radius:16px;
+    overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.4);
+  }
+  .scratch-message{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    padding:24px;text-align:center;font-size:1.05rem;color:var(--cream);
+    background:radial-gradient(circle at 50% 30%, rgba(255,127,163,.18), var(--deep-purple));
+  }
+  #scratchCanvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;}
+  .scratch-hint{margin-top:14px;font-size:.85rem;color:var(--glow);opacity:.8;}
+
+  /* ---------- LOVE NOTE GENERATOR ---------- */
+  .note-box{
+    max-width:520px;min-height:90px;padding:26px 30px;margin-top:10px;border-radius:16px;
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,127,163,.35);
+    font-size:1.1rem;font-style:italic;color:var(--glow);display:flex;align-items:center;justify-content:center;
+    transition:opacity .3s ease;
+  }
+
+  /* ---------- LOVE METER ---------- */
+  .love-meter-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:10px;}
+  #loveHeart{font-size:4rem;cursor:pointer;user-select:none;transition:transform .12s ease;filter:drop-shadow(0 0 10px rgba(255,127,163,.5));}
+  #loveHeart:active{transform:scale(1.3);}
+  .love-count{font-size:1.1rem;color:var(--gold);}
+  .love-bar-track{width:260px;height:10px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;}
+  .love-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .25s ease;}
+
+  /* ---------- BLESSINGS ---------- */
+  .letter{
+    max-width:600px;background:rgba(255,255,255,.04);border:1px solid rgba(244,213,141,.3);
+    border-radius:18px;padding:40px 34px;box-shadow:0 20px 60px rgba(0,0,0,.4);
+  }
+  .letter p{font-size:1.05rem;line-height:1.9;color:var(--cream);text-align:left;margin:0 0 16px;}
+  .letter .signoff{text-align:right;font-size:1.6rem;color:var(--rose);margin-top:10px;}
+
+  .candles{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:34px;}
+  .candle{width:26px;height:70px;background:linear-gradient(180deg,#fff5d9,#e8c874);border-radius:4px;position:relative;cursor:pointer;}
+  .candle::before{
+    content:'🕯️';position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:1.6rem;
+    filter:grayscale(1) brightness(.6);transition:filter .3s ease;
+  }
+  .candle.lit::before{
+    content:'🔥';filter:none;
+    animation:flicker 1s infinite ease-in-out;
+  }
+  @keyframes flicker{0%,100%{transform:translateX(-50%) scale(1);}50%{transform:translateX(-50%) scale(1.15) rotate(3deg);}}
+  .candles-msg{margin-top:16px;font-size:.9rem;color:var(--gold);min-height:20px;}
+
+  /* ---------- OUR SONG ---------- */
+  .song-card{
+    display:flex;flex-direction:column;align-items:center;gap:16px;
+    padding:30px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(244,213,141,.3);
+    max-width:420px;width:100%;
+  }
+  .song-controls{display:flex;align-items:center;gap:16px;}
+  #playPauseBtn{
+    width:54px;height:54px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--rose),#c86b8f);
+    color:#fff;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 18px rgba(255,127,163,.4);
+  }
+  .vinyl{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#111 30%,#333 31%,#111 55%,#333 56%,#111 80%);
+    display:flex;align-items:center;justify-content:center;animation:spin 3s linear infinite;animation-play-state:paused;
+  }
+  .vinyl.spinning{animation-play-state:running;}
+  .vinyl::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--gold);}
+  @keyframes spin{100%{transform:rotate(360deg);}}
+  #songName{font-size:.85rem;opacity:.75;}
+
+  /* ---------- FOREVER PHOTO (one-time upload, locked) ---------- */
+  .forever-wrap{display:flex;flex-direction:column;align-items:center;gap:22px;}
+  .forever-frame{
+    position:relative;width:260px;height:260px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #3d2a63, var(--deep-purple));
+    box-shadow:0 0 0 6px rgba(244,213,141,.3), 0 0 50px rgba(255,127,163,.35), 0 20px 60px rgba(0,0,0,.5);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+    border:2px dashed rgba(244,213,141,.4);
+  }
+  .forever-frame.filled{border-style:solid;}
+  .forever-frame img{width:100%;height:100%;object-fit:cover;}
+  .forever-placeholder{font-size:.85rem;color:rgba(248,243,234,.55);padding:20px;text-align:center;}
+  .forever-lock-badge{
+    position:absolute;bottom:10px;left:50%;transform:translateX(-50%);
+    background:rgba(11,17,48,.85);border:1px solid rgba(244,213,141,.5);
+    padding:5px 14px;border-radius:20px;font-size:.7rem;letter-spacing:1px;color:var(--gold);
+    display:none;align-items:center;gap:5px;
+  }
+  .forever-lock-badge.show{display:flex;}
+  .forever-note{font-size:.85rem;color:var(--glow);opacity:.85;max-width:380px;}
+  .forever-warning{font-size:.78rem;color:rgba(244,213,141,.75);max-width:380px;}
+
+  /* ---------- SCROLL PROGRESS ---------- */
+  #progress-track{position:fixed;top:0;left:0;width:100%;height:4px;z-index:300;background:rgba(255,255,255,.06);}
+  #progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .1s linear;}
+  #progress-heart{position:fixed;top:-2px;left:0%;font-size:.9rem;z-index:301;transform:translateX(-50%);transition:left .1s linear;}
+
+  /* ---------- SIDE NAV DOTS ---------- */
+  #nav-dots{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:200;display:flex;flex-direction:column;gap:14px;}
+  #nav-dots .dot{width:10px;height:10px;border-radius:50%;background:rgba(248,243,234,.25);border:1px solid rgba(244,213,141,.4);cursor:pointer;transition:all .25s ease;}
+  #nav-dots .dot.active{background:var(--rose);box-shadow:0 0 10px rgba(255,127,163,.8);transform:scale(1.3);}
+  @media (max-width:700px){ #nav-dots{display:none;} }
+
+  /* ---------- FIREWORKS FINALE ---------- */
+  .finale-btn{
+    background:linear-gradient(135deg,var(--gold),#e2b25e);border:none;color:#2a1f10;
+    padding:16px 34px;border-radius:32px;font-family:'Poppins';font-weight:600;font-size:1rem;
+    cursor:pointer;box-shadow:0 8px 24px rgba(244,213,141,.4);transition:transform .2s ease;
+  }
+  .finale-btn:hover{transform:translateY(-3px) scale(1.03);}
+
+  /* ---------- FIREWORKS SKY MESSAGE ---------- */
+  #fireworks-message{
+    position:fixed;top:8%;left:50%;transform:translate(-50%,-20px);z-index:250;
+    font-family:'Great Vibes',cursive;font-size:clamp(2.2rem,7vw,4.5rem);
+    color:var(--rose);text-align:center;white-space:nowrap;
+    text-shadow:0 0 14px rgba(255,127,163,.9), 0 0 40px rgba(255,127,163,.6), 0 0 70px rgba(244,213,141,.4);
+    opacity:0;pointer-events:none;
+    transition:opacity 1s ease, transform 1s ease;
+  }
+  #fireworks-message.show{opacity:1;transform:translate(-50%,0);animation:sky-pulse 1.4s ease-in-out infinite;}
+  @keyframes sky-pulse{
+    0%,100%{text-shadow:0 0 14px rgba(255,127,163,.9), 0 0 40px rgba(255,127,163,.6), 0 0 70px rgba(244,213,141,.4);}
+    50%{text-shadow:0 0 26px rgba(255,217,230,1), 0 0 60px rgba(255,127,163,.85), 0 0 100px rgba(244,213,141,.6);}
+  }
+
+  /* ---------- CREDIT SIGNATURE ---------- */
+  .credit-line{
+    margin-top:14px;font-size:.85rem;color:var(--gold);letter-spacing:.5px;
+  }
+  .credit-line .script{font-size:1.3rem;color:var(--rose);}
+
+  footer{padding:50px 20px;text-align:center;font-size:.8rem;color:rgba(248,243,234,.5);position:relative;z-index:1;}
+
+  canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:150;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-track"><div id="progress-fill"></div></div>
+<div id="progress-heart">💗</div>
+<div id="fireworks-message">I love Meri Nandu 💕</div>
+
+<div id="nav-dots">
+  <div class="dot" data-target="hero" title="Home"></div>
+  <div class="dot" data-target="gallery-section" title="Gallery"></div>
+  <div class="dot" data-target="forever-section" title="Forever Photo"></div>
+  <div class="dot" data-target="puzzle-section" title="Puzzle"></div>
+  <div class="dot" data-target="memory-section" title="Memory Match"></div>
+  <div class="dot" data-target="catch-section" title="Catch Hearts"></div>
+  <div class="dot" data-target="quiz-section" title="Love Quiz"></div>
+  <div class="dot" data-target="scratch-section" title="Scratch Card"></div>
+  <div class="dot" data-target="lovenote-section" title="Love Notes"></div>
+  <div class="dot" data-target="blessings-section" title="Blessings"></div>
+  <div class="dot" data-target="song-section" title="Our Song"></div>
+  <div class="dot" data-target="finale-section" title="Celebrate"></div>
+</div>
+
+<div id="cursor-dot"></div>
+<div id="aurora"></div>
+<div id="stars"></div>
+<div class="moon"></div>
+<canvas id="confetti"></canvas>
+
+<!-- ENVELOPE INTRO -->
+<div id="envelope-screen">
+  <div class="env-title script">A Surprise for Nandu</div>
+  <div class="envelope" id="envelope">
+    <div class="env-flap"></div>
+    <div class="env-body"></div>
+    <div class="env-seal">💌</div>
+  </div>
+  <div class="env-hint">tap the envelope to open</div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="garland-wire">
+    <div class="garland" id="garland"></div>
+  </div>
+  <div class="hero-sub">A little something for</div>
+  <h1 class="hero-name script">Nandu</h1>
+  <div class="hero-wish">Happy Birthday, my love 💫</div>
+  <div id="typed-line"></div>
+  <div class="date-badge">🎂 <b>22 August</b>
+    <span id="countdown-text"></span>
+  </div>
+  <div class="scroll-cue">↓ scroll for your surprise ↓</div>
+</section>
+
+<!-- PHOTO FRAME -->
+<section id="gallery-section">
+  <div class="reveal">
+    <h2 class="section-title">Our Little Gallery</h2>
+    <p class="section-sub">Upload a few of your favourite pictures together — they'll hang right here on her string of lights, forever.</p>
+    <button class="upload-btn" id="galleryUploadBtn" onclick="document.getElementById('photoInput').click()">＋ Upload Photos</button>
+    <input type="file" id="photoInput" accept="image/*" multiple>
+    <p class="forever-warning" id="galleryWarning">⚠️ You can pick as many photos as you like, but only in this ONE upload — once saved, no more photos can be added or changed.</p>
+    <p class="forever-note" id="galleryNote" style="display:none;">This gallery is sealed and saved permanently in this browser on this device 💛</p>
+    <div class="gallery-string">
+      <div class="gallery-line"></div>
+      <div class="gallery" id="gallery">
+        <div class="placeholder-card">Your first photo together could go here 🤍</div>
+        <div class="placeholder-card">A silly selfie 😄</div>
+        <div class="placeholder-card">Her favourite moment 🌙</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOREVER PHOTO -->
+<section id="forever-section">
+  <div class="reveal">
+  <h2 class="section-title">One Photo, Forever 🔒</h2>
+  <p class="section-sub">Choose one picture that means the most — once it's uploaded, it's sealed here for good and can never be replaced.</p>
+  <div class="forever-wrap">
+    <div class="forever-frame" id="foreverFrame">
+      <div class="forever-placeholder" id="foreverPlaceholder">no photo sealed yet</div>
+    </div>
+    <button class="upload-btn" id="foreverUploadBtn">＋ Upload Forever Photo</button>
+    <input type="file" id="foreverInput" accept="image/*">
+    <p class="forever-warning" id="foreverWarning">⚠️ You only get one upload here — choose the picture you want kept forever, it cannot be changed afterwards.</p>
+    <p class="forever-note" id="foreverNote" style="display:none;">This memory is sealed and saved permanently in this browser on this device 💛</p>
+  </div>
+  </div>
+</section>
+
+<!-- PUZZLE -->
+<section id="puzzle-section">
+  <div class="reveal">
+  <h2 class="section-title">A Love Puzzle 🧩</h2>
+  <p class="section-sub">Upload her photo, then piece it back together — a little message is waiting on the other side.</p>
+  <div class="puzzle-wrap">
+    <button class="upload-btn" id="puzzleUploadBtn" onclick="document.getElementById('puzzleInput').click()">＋ Upload Her Photo</button>
+    <input type="file" id="puzzleInput" accept="image/*">
+    <p class="forever-warning" id="puzzleWarning">⚠️ This is a one-time upload — once chosen, her photo is locked into this puzzle forever.</p>
+    <p class="forever-note" id="puzzleNote" style="display:none;">This photo is sealed into the puzzle permanently in this browser 💛</p>
+    <div class="puzzle-board" id="puzzleBoard"></div>
+    <div class="puzzle-controls">
+      <button class="ghost-btn" id="shuffleBtn">Shuffle</button>
+      <button class="ghost-btn" id="solveHintBtn">Hint</button>
+    </div>
+    <div class="puzzle-msg" id="puzzleMsg">Move the pieces around the empty tile to solve it.</div>
+    <div class="reveal-card" id="revealCard">
+      <p>You did it 💛 Every piece finally in its place — just like how everything feels right when you're around.</p>
+      <span class="script">Happy Birthday, Nandu</span>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- MEMORY MATCH GAME -->
+<section id="memory-section">
+  <div class="reveal">
+  <h2 class="section-title">Match Our Love 💞</h2>
+  <p class="section-sub">Flip the cards two at a time and find every matching pair.</p>
+  <div class="memory-grid" id="memoryGrid"></div>
+  <div class="memory-stats">
+    <div>Moves: <span id="memoryMoves">0</span></div>
+    <div>Pairs: <span id="memoryPairs">0</span>/6</div>
+  </div>
+  <div class="memory-msg" id="memoryMsg"></div>
+  <button class="ghost-btn" id="memoryResetBtn" style="margin-top:10px;">Shuffle Again</button>
+  </div>
+</section>
+
+<!-- CATCH THE HEARTS GAME -->
+<section id="catch-section">
+  <div class="reveal">
+  <h2 class="section-title">Catch My Hearts 💗</h2>
+  <p class="section-sub">Tap the hearts before they fall — avoid the broken ones! 30 seconds on the clock.</p>
+  <div class="catch-stage" id="catchStage">
+    <div class="catch-overlay" id="catchOverlay">
+      <p>Score points by tapping 💗 and 💖 — but leave the 💔 alone, they cost you.</p>
+      <button class="upload-btn" id="catchStartBtn">▶ Start Game</button>
+    </div>
+  </div>
+  <div class="catch-hud">
+    <div>Score: <b id="catchScore">0</b></div>
+    <div>Time: <b id="catchTime">30</b>s</div>
+  </div>
+  </div>
+</section>
+
+<!-- LOVE QUIZ -->
+<section id="quiz-section">
+  <div class="reveal">
+  <h2 class="section-title">A Little Love Quiz 💘</h2>
+  <p class="section-sub">Just for fun — see how many you get right.</p>
+  <div class="quiz-card" id="quizCard">
+    <div class="quiz-progress" id="quizProgress"></div>
+    <div class="quiz-question" id="quizQuestion"></div>
+    <div class="quiz-options" id="quizOptions"></div>
+  </div>
+  <div class="quiz-result" id="quizResult" style="display:none;"></div>
+  </div>
+</section>
+
+<!-- SCRATCH CARD -->
+<section id="scratch-section">
+  <div class="reveal">
+  <h2 class="section-title">Scratch to Reveal 🎁</h2>
+  <p class="section-sub">Use your finger or mouse to scratch off the gold and uncover a little surprise.</p>
+  <div class="scratch-wrap">
+    <div class="scratch-message" id="scratchMessage">You make my world so much brighter, Nandu 💛<br>Happy Birthday, my love.</div>
+    <canvas id="scratchCanvas"></canvas>
+  </div>
+  <div class="scratch-hint" id="scratchHint">Scratch away the gold to reveal your message...</div>
+  <button class="ghost-btn" id="scratchResetBtn" style="margin-top:10px;">Reset Card</button>
+  </div>
+</section>
+
+<!-- LOVE NOTE GENERATOR + LOVE METER -->
+<section id="lovenote-section">
+  <div class="reveal">
+  <h2 class="section-title">Just Because 💌</h2>
+  <p class="section-sub">Tap for a little reminder of how she's loved — as many times as you want.</p>
+  <button class="upload-btn" id="noteBtn">✨ Give me a love note</button>
+  <div class="note-box" id="noteBox">Tap the button — a little love is waiting.</div>
+
+  <div class="love-meter-wrap">
+    <div class="love-count" id="loveCount">Tap the heart — how much do I love you?</div>
+    <div id="loveHeart">💖</div>
+    <div class="love-bar-track"><div class="love-bar-fill" id="loveBarFill"></div></div>
+  </div>
+  </div>
+</section>
+
+<!-- BLESSINGS -->
+<section id="blessings-section">
+  <div class="reveal">
+  <h2 class="section-title">For You, Today and Always</h2>
+  <div class="letter">
+    <p>Dear Nandu,</p>
+    <p>On this 22nd of August, I hope the whole world is as gentle with you as your heart is with everyone around you. You carry so much warmth, so much quiet strength, and so much light — today, all of it comes back to you.</p>
+    <p>Thank you for the way you make ordinary days feel special, for your laugh that I could listen to forever, and for loving so fully and so honestly. Being loved by you has been one of the softest, safest feelings I know.</p>
+    <p>May this new year bring you peace on the hard days, joy on the easy ones, and a hundred more little moments worth remembering. May your dreams find their way to you, may you stay healthy and happy, and may you always, always know how deeply you are loved — by me, and by everyone lucky enough to know you.</p>
+    <p>Here's to another year of us, of inside jokes and late-night talks, of choosing each other again and again. Happy Birthday, my love.</p>
+    <div class="signoff script">Forever yours 💕</div>
+  </div>
+
+  <p class="section-sub" style="margin-top:44px;">Light a candle for every wish you have for her.</p>
+  <div class="candles" id="candles"></div>
+  <div class="candles-msg" id="candlesMsg"></div>
+  </div>
+</section>
+
+<!-- OUR SONG -->
+<section id="song-section">
+  <div class="reveal">
+  <h2 class="section-title">Our Song 🎶</h2>
+  <p class="section-sub">Upload a song that reminds you of her, and let it play while she scrolls through her surprise.</p>
+  <div class="song-card">
+    <button class="upload-btn" id="songUploadBtn" onclick="document.getElementById('audioInput').click()">＋ Upload a Song</button>
+    <input type="file" id="audioInput" accept="audio/*">
+    <p class="forever-warning" id="songWarning">⚠️ One-time upload — once a song is chosen, it's saved here permanently and can't be swapped.</p>
+    <p class="forever-note" id="songNote" style="display:none;">This song is sealed and saved permanently on this device's browser 💛</p>
+    <div class="song-controls">
+      <div class="vinyl" id="vinyl"></div>
+      <button id="playPauseBtn">▶</button>
+    </div>
+    <div id="songName">No song added yet</div>
+    <audio id="audioPlayer" loop></audio>
+  </div>
+  </div>
+</section>
+
+<!-- FIREWORKS FINALE -->
+<section id="finale-section">
+  <div class="reveal">
+  <h2 class="section-title">One Last Thing 🎆</h2>
+  <p class="section-sub">Before she scrolls away — light up the sky for her, just this once.</p>
+  <button class="finale-btn" id="fireworksBtn">🎆 Celebrate Her Day</button>
+  </div>
+</section>
+
+<footer>
+  Made with 💗 for Nandu — 22 August
+  <div class="credit-line">This surprise was coded and designed by <span class="script">Vibhu</span>, your soulmate — Your Love ♥️</div>
+</footer>
+
+<!-- Firebase: shared cloud storage so uploaded photos appear on every device -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+<script>
+/* ================= FIREBASE CONFIG =================
+   Replace these values with the Web App config from your Firebase project.
+   Firebase Console -> Project settings -> Your apps -> Web app
+*/
+const firebaseConfig = {
+  apiKey: "PASTE_YOUR_API_KEY_HERE",
+  authDomain: "PASTE_YOUR_PROJECT_ID.firebaseapp.com",
+  databaseURL: "https://PASTE_YOUR_PROJECT_ID-default-rtdb.firebaseio.com",
+  projectId: "PASTE_YOUR_PROJECT_ID",
+  storageBucket: "PASTE_YOUR_STORAGE_BUCKET_NAME",
+  messagingSenderId: "PASTE_YOUR_MESSAGING_SENDER_ID",
+  appId: "PASTE_YOUR_APP_ID"
+};
+
+let firebaseReady = false;
+let cloudDB = null;
+let cloudStorage = null;
+let cloudUser = null;
+
+try {
+  if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+  cloudDB = firebase.database();
+  cloudStorage = firebase.storage();
+  firebase.auth().onAuthStateChanged(user => {
+    cloudUser = user;
+    firebaseReady = !!user;
+    if (user && typeof window.startCloudSync === 'function') window.startCloudSync();
+  });
+  firebase.auth().signInAnonymously().catch(err => {
+    console.error('Firebase anonymous sign-in failed:', err);
+    showCloudSetupMessage();
+  });
+} catch (err) {
+  console.error('Firebase initialization failed:', err);
+}
+
+function showCloudSetupMessage(){
+  const ids=['galleryNote','foreverNote','puzzleNote'];
+  ids.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.textContent='☁️ Cloud sync is not configured yet. Add your Firebase configuration to this HTML file.';
+  });
+}
+
+function requireCloud(){
+  if (!firebaseReady || !cloudDB || !cloudStorage) {
+    alert('Cloud photo sharing is not configured yet. Please add your Firebase Web App configuration to the code first.');
+    return false;
+  }
+  return true;
+}
+
+async function uploadImageToCloud(file, path){
+  const ref = cloudStorage.ref(path);
+  await ref.put(file, {contentType:file.type || 'image/jpeg'});
+  return await ref.getDownloadURL();
+}
+</script>
+
+<script>
+/* ---------------- SOFT CHIME (Web Audio, no files needed) ---------------- */
+let audioCtx=null;
+function playChime(freqs){
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    freqs.forEach((freq,i)=>{
+      const osc=audioCtx.createOscillator();
+      const gain=audioCtx.createGain();
+      osc.type='sine';
+      osc.frequency.value=freq;
+      const start=audioCtx.currentTime+i*0.09;
+      gain.gain.setValueAtTime(0,start);
+      gain.gain.linearRampToValueAtTime(0.09,start+0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001,start+0.6);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(start);
+      osc.stop(start+0.6);
+    });
+  }catch(err){ /* audio unavailable, ignore */ }
+}
+
+/* ---------------- CUSTOM CURSOR + CLICK HEARTS ---------------- */
+const cursorDot=document.getElementById('cursor-dot');
+window.addEventListener('mousemove',(e)=>{
+  cursorDot.style.left=e.clientX+'px';
+  cursorDot.style.top=e.clientY+'px';
+  parallaxStars(e);
+});
+document.addEventListener('click',(e)=>{
+  const h=document.createElement('div');
+  h.className='click-heart';
+  h.textContent='💗';
+  h.style.left=(e.clientX-10)+'px';
+  h.style.top=(e.clientY-10)+'px';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),800);
+});
+
+/* ---------------- STARFIELD ---------------- */
+const starsContainer = document.getElementById('stars');
+const starEls=[];
+for(let i=0;i<150;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  const size=Math.random()*2+1;
+  s.style.width=size+'px';
+  s.style.height=size+'px';
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*100+'%';
+  s.style.animationDelay=(Math.random()*3)+'s';
+  starsContainer.appendChild(s);
+  starEls.push(s);
+}
+function parallaxStars(e){
+  const x=(e.clientX/window.innerWidth-0.5)*14;
+  const y=(e.clientY/window.innerHeight-0.5)*14;
+  starsContainer.style.transform=`translate(${x}px, ${y}px)`;
+}
+function spawnShootingStar(){
+  const st=document.createElement('div');
+  st.className='shooting-star';
+  st.style.top=(Math.random()*40)+'%';
+  st.style.left=(60+Math.random()*35)+'%';
+  st.style.animation='shoot 2.6s ease-in forwards';
+  starsContainer.appendChild(st);
+  setTimeout(()=>st.remove(),2700);
+}
+setInterval(spawnShootingStar, 4200);
+spawnShootingStar();
+
+/* ---------------- ENVELOPE INTRO ---------------- */
+const envelopeScreen=document.getElementById('envelope-screen');
+const envelope=document.getElementById('envelope');
+envelope.addEventListener('click',()=>{
+  envelope.classList.add('open');
+  launchConfetti();
+  playChime([523,659,784]);
+  setTimeout(()=>envelopeScreen.classList.add('hidden'), 700);
+});
+
+/* ---------------- FAIRY LIGHT GARLAND ---------------- */
+const garland=document.getElementById('garland');
+const garlandBulbs=[];
+const bulbColors=['c1','c2','c3','c4'];
+for(let i=0;i<20;i++){
+  const b=document.createElement('div');
+  b.className='bulb '+bulbColors[i%bulbColors.length];
+  b.style.animationDelay=(i*0.09)+'s';
+  garland.appendChild(b);
+  garlandBulbs.push(b);
+}
+
+/* occasional, gentle sparkle dust falling from the fairy lights */
+function spawnLightSpark(){
+  if(!garlandBulbs.length) return;
+  const bulb=garlandBulbs[Math.floor(Math.random()*garlandBulbs.length)];
+  const rect=bulb.getBoundingClientRect();
+  if(rect.width===0) return;
+  const spark=document.createElement('div');
+  spark.className='light-spark';
+  const size=2+Math.random()*1.5;
+  spark.style.width=size+'px';
+  spark.style.height=size+'px';
+  spark.style.left=(rect.left+rect.width/2)+'px';
+  spark.style.top=(rect.top+rect.height)+'px';
+  spark.style.background=getComputedStyle(bulb).backgroundColor;
+  spark.style.boxShadow='0 0 6px 2px currentColor';
+  spark.style.animationDuration=(1.4+Math.random()*0.8)+'s';
+  document.body.appendChild(spark);
+  setTimeout(()=>spark.remove(), 2400);
+}
+setInterval(spawnLightSpark, 1400);
+
+/* ---------------- FLOATING HEARTS ---------------- */
+function spawnHeart(){
+  const h=document.createElement('div');
+  h.className='heart';
+  h.textContent=['💗','💕','💫','✨'][Math.floor(Math.random()*4)];
+  h.style.left=Math.random()*100+'vw';
+  h.style.setProperty('--drift',(Math.random()*80-40)+'px');
+  const dur=8+Math.random()*6;
+  h.style.animationDuration=dur+'s';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(), dur*1000+500);
+}
+setInterval(spawnHeart, 900);
+for(let i=0;i<6;i++) setTimeout(spawnHeart, i*300);
+
+/* ---------------- TYPEWRITER ---------------- */
+const lines=[
+  "Every year with you feels shorter and sweeter than the last.",
+  "You are the softest place I have ever landed.",
+  "Here's to celebrating you today, and every day after."
+];
+const typedEl=document.getElementById('typed-line');
+let lineIndex=0, charIndex=0, deleting=false;
+function typeLoop(){
+  const current=lines[lineIndex];
+  if(!deleting){
+    charIndex++;
+    typedEl.textContent=current.slice(0,charIndex);
+    if(charIndex===current.length){ deleting=true; setTimeout(typeLoop,1800); return; }
+  } else {
+    charIndex--;
+    typedEl.textContent=current.slice(0,charIndex);
+    if(charIndex===0){ deleting=false; lineIndex=(lineIndex+1)%lines.length; }
+  }
+  setTimeout(typeLoop, deleting?30:55);
+}
+typeLoop();
+
+/* ---------------- COUNTDOWN TO 22 AUGUST ---------------- */
+(function countdown(){
+  const now=new Date();
+  const year = now.getFullYear();
+  let target = new Date(year,7,22);
+  const isTodayHerBday = now.getMonth()===7 && now.getDate()===22;
+  if(!isTodayHerBday && target < now){ target = new Date(year+1,7,22); }
+  const el=document.getElementById('countdown-text');
+  if(isTodayHerBday){
+    el.textContent="It's her special day today — go make it magical! 🎉";
+  } else {
+    const diffDays = Math.ceil((target-now)/(1000*60*60*24));
+    el.textContent = diffDays+" day"+(diffDays===1?"":"s")+" until her next birthday";
+  }
+})();
+
+/* ---------------- SCROLL REVEAL ---------------- */
+const revealEls=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting) entry.target.classList.add('in-view');
+  });
+},{threshold:0.2});
+revealEls.forEach(el=>io.observe(el));
+
+/* ---------------- SCROLL PROGRESS BAR ---------------- */
+const progressFill=document.getElementById('progress-fill');
+const progressHeart=document.getElementById('progress-heart');
+function updateProgress(){
+  const scrollTop=window.scrollY;
+  const docHeight=document.documentElement.scrollHeight - window.innerHeight;
+  const pct=docHeight>0 ? (scrollTop/docHeight)*100 : 0;
+  progressFill.style.width=pct+'%';
+  progressHeart.style.left=pct+'%';
+}
+window.addEventListener('scroll', updateProgress, {passive:true});
+updateProgress();
+
+/* ---------------- SIDE NAV DOTS ---------------- */
+const navDots=document.querySelectorAll('#nav-dots .dot');
+navDots.forEach(dot=>{
+  dot.addEventListener('click',()=>{
+    const target=document.getElementById(dot.dataset.target);
+    if(target) target.scrollIntoView({behavior:'smooth'});
+  });
+});
+const navSections=Array.from(navDots).map(d=>document.getElementById(d.dataset.target)).filter(Boolean);
+const navIo=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      navDots.forEach(d=>d.classList.remove('active'));
+      const match=document.querySelector(`#nav-dots .dot[data-target="${entry.target.id}"]`);
+      if(match) match.classList.add('active');
+    }
+  });
+},{threshold:0.5});
+navSections.forEach(sec=>navIo.observe(sec));
+
+
+/* ---------------- CLOUD-SHARED PHOTO STORAGE ----------------
+   Gallery, Forever Photo and Puzzle are stored in Firebase Storage + Realtime Database.
+   This means the same uploaded photos can be loaded on every device that opens this page.
+*/
+const CLOUD_PATH='birthday-nandu';
+
+function compressImage(file, maxSide=1800, quality=0.88){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onerror=()=>reject(reader.error||new Error('Could not read image'));
+    reader.onload=()=>{
+      const img=new Image();
+      img.onload=()=>{
+        const scale=Math.min(1,maxSide/Math.max(img.naturalWidth,img.naturalHeight));
+        const w=Math.max(1,Math.round(img.naturalWidth*scale));
+        const h=Math.max(1,Math.round(img.naturalHeight*scale));
+        const canvas=document.createElement('canvas');
+        canvas.width=w; canvas.height=h;
+        const ctx=canvas.getContext('2d');
+        ctx.drawImage(img,0,0,w,h);
+        canvas.toBlob(blob=>{
+          if(!blob) return reject(new Error('Could not compress image'));
+          resolve(new File([blob],'photo.jpg',{type:'image/jpeg'}));
+        },'image/jpeg',quality);
+      };
+      img.onerror=()=>reject(new Error('Invalid image'));
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ---------------- FOREVER PHOTO ---------------- */
+const foreverFrame=document.getElementById('foreverFrame');
+const foreverPlaceholder=document.getElementById('foreverPlaceholder');
+const foreverUploadBtn=document.getElementById('foreverUploadBtn');
+const foreverInput=document.getElementById('foreverInput');
+const foreverWarning=document.getElementById('foreverWarning');
+const foreverNote=document.getElementById('foreverNote');
+const FOREVER_DB='photos/forever';
+
+function lockForeverPhoto(url){
+  foreverFrame.innerHTML='';
+  const img=document.createElement('img');
+  img.src=url;
+  img.alt='Forever photo';
+  foreverFrame.appendChild(img);
+  const badge=document.createElement('div');
+  badge.className='forever-lock-badge show';
+  badge.textContent='🔒 sealed forever';
+  foreverFrame.appendChild(badge);
+  foreverFrame.classList.add('filled');
+  if(foreverUploadBtn.isConnected) foreverUploadBtn.remove();
+  if(foreverInput.isConnected) foreverInput.remove();
+  foreverWarning.style.display='none';
+  foreverNote.style.display='block';
+}
+
+async function initForeverPhotoCloud(){
+  if(!firebaseReady) return;
+  try{
+    const snap=await cloudDB.ref(FOREVER_DB).once('value');
+    const saved=snap.val();
+    if(saved && saved.url) lockForeverPhoto(saved.url);
+  }catch(err){ console.error('Forever photo load failed:',err); }
+}
+
+foreverUploadBtn.addEventListener('click',()=>foreverInput.click());
+foreverInput.addEventListener('change',async e=>{
+  const file=e.target.files[0];
+  if(!file) return;
+  if(!requireCloud()){ foreverInput.value=''; return; }
+  try{
+    const existing=await cloudDB.ref(FOREVER_DB).once('value');
+    if(existing.exists()){ lockForeverPhoto(existing.val().url); return; }
+    const ok=confirm('This is your ONE and only upload for this photo. Once saved, every device will see the same photo and it cannot be replaced. Continue?');
+    if(!ok){ foreverInput.value=''; return; }
+    const optimized=await compressImage(file);
+    const url=await uploadImageToCloud(optimized,`${CLOUD_PATH}/forever/photo.jpg`);
+    await cloudDB.ref(FOREVER_DB).transaction(current=>current===null?{url,createdAt:firebase.database.ServerValue.TIMESTAMP}:undefined);
+    const finalSnap=await cloudDB.ref(FOREVER_DB).once('value');
+    lockForeverPhoto(finalSnap.val().url);
+    launchConfetti();
+  }catch(err){
+    console.error(err);
+    alert('Could not save the photo to the cloud. Check your Firebase setup and Storage/Database rules.');
+  }
+});
+
+/* ---------------- PHOTO GALLERY ---------------- */
+const photoInput=document.getElementById('photoInput');
+const gallery=document.getElementById('gallery');
+const galleryUploadBtn=document.getElementById('galleryUploadBtn');
+const galleryWarning=document.getElementById('galleryWarning');
+const galleryNote=document.getElementById('galleryNote');
+const GALLERY_DB='photos/gallery';
+
+function renderGallery(urls){
+  gallery.innerHTML='';
+  urls.forEach(src=>{
+    const fig=document.createElement('figure');
+    fig.className='polaroid';
+    fig.style.setProperty('--tilt',(Math.random()*10-5)+'deg');
+    fig.style.animationDelay=(Math.random()*2)+'s';
+    const img=document.createElement('img');
+    img.src=src; img.alt='Our memory';
+    const cap=document.createElement('figcaption');
+    cap.textContent='us 💕';
+    fig.appendChild(img); fig.appendChild(cap); gallery.appendChild(fig);
+  });
+}
+function lockGallery(){
+  if(galleryUploadBtn.isConnected) galleryUploadBtn.remove();
+  if(photoInput.isConnected) photoInput.remove();
+  galleryWarning.style.display='none';
+  galleryNote.style.display='block';
+}
+
+async function initGalleryCloud(){
+  if(!firebaseReady) return;
+  try{
+    const snap=await cloudDB.ref(GALLERY_DB).once('value');
+    const saved=snap.val();
+    if(Array.isArray(saved) && saved.length){ renderGallery(saved); lockGallery(); }
+  }catch(err){ console.error('Gallery load failed:',err); }
+}
+
+photoInput.addEventListener('change',async e=>{
+  const files=Array.from(e.target.files);
+  if(!files.length) return;
+  if(!requireCloud()){ photoInput.value=''; return; }
+  try{
+    const existing=await cloudDB.ref(GALLERY_DB).once('value');
+    if(existing.exists()){ renderGallery(existing.val()); lockGallery(); return; }
+    const ok=confirm('This is your ONE and only gallery upload. Every selected photo will be shared on every device and cannot be changed afterwards. Continue?');
+    if(!ok){ photoInput.value=''; return; }
+    const urls=[];
+    for(let i=0;i<files.length;i++){
+      const optimized=await compressImage(files[i]);
+      urls.push(await uploadImageToCloud(optimized,`${CLOUD_PATH}/gallery/photo-${i+1}.jpg`));
+    }
+    const result=await cloudDB.ref(GALLERY_DB).transaction(current=>current===null?urls:undefined);
+    const finalUrls=result.snapshot.val();
+    renderGallery(finalUrls);
+    lockGallery();
+    launchConfetti();
+  }catch(err){
+    console.error(err);
+    alert('Could not save the gallery photos to the cloud. Check your Firebase setup and Storage/Database rules.');
+  }
+});
+
+/* ---------------- SLIDING PUZZLE ---------------- */
+const board=document.getElementById('puzzleBoard');
+const puzzleMsg=document.getElementById('puzzleMsg');
+const revealCard=document.getElementById('revealCard');
+const puzzleInput=document.getElementById('puzzleInput');
+const puzzleUploadBtn=document.getElementById('puzzleUploadBtn');
+const puzzleWarning=document.getElementById('puzzleWarning');
+const puzzleNote=document.getElementById('puzzleNote');
+const PUZZLE_DB='photos/puzzle';
+let currentImage=null;
+let tiles=[1,2,3,4,5,6,7,8,0];
+const N=3;
+
+function tileTransform(index){
+  const row=Math.floor(index/N), col=index%N;
+  return `translate(${col*100}%, ${row*100}%)`;
+}
+function bgPositionForValue(value){
+  const orig=value-1;
+  const row=Math.floor(orig/N), col=orig%N;
+  return `${(col/(N-1))*100}% ${(row/(N-1))*100}%`;
+}
+function renderBoard(){
+  board.innerHTML='';
+  tiles.forEach((value,index)=>{
+    const t=document.createElement('div');
+    t.className='tile'+(value===0?' blank':'');
+    t.style.transform=tileTransform(index);
+    if(value!==0){
+      if(currentImage){ t.style.backgroundImage=`url(${currentImage})`; t.style.backgroundPosition=bgPositionForValue(value); }
+      else {
+        t.style.background='linear-gradient(135deg,#3a2d63,#241b4a)'; t.textContent=value;
+        t.style.display='flex'; t.style.alignItems='center'; t.style.justifyContent='center';
+        t.style.fontSize='1.4rem'; t.style.color='rgba(244,213,141,.8)';
+      }
+      t.addEventListener('click',()=>tryMove(index));
+    }
+    board.appendChild(t);
+  });
+}
+function tryMove(index){
+  const blankIndex=tiles.indexOf(0);
+  const r1=Math.floor(index/N),c1=index%N,r2=Math.floor(blankIndex/N),c2=blankIndex%N;
+  if((Math.abs(r1-r2)+Math.abs(c1-c2))!==1) return;
+  [tiles[index],tiles[blankIndex]]=[tiles[blankIndex],tiles[index]];
+  renderBoard(); checkWin();
+}
+function shuffle(){
+  revealCard.classList.remove('show');
+  puzzleMsg.textContent='Move the pieces around the empty tile to solve it.';
+  let blankIndex=tiles.indexOf(0);
+  for(let i=0;i<180;i++){
+    const r=Math.floor(blankIndex/N),c=blankIndex%N,neighbors=[];
+    if(r>0) neighbors.push(blankIndex-N); if(r<N-1) neighbors.push(blankIndex+N);
+    if(c>0) neighbors.push(blankIndex-1); if(c<N-1) neighbors.push(blankIndex+1);
+    const pick=neighbors[Math.floor(Math.random()*neighbors.length)];
+    [tiles[blankIndex],tiles[pick]]=[tiles[pick],tiles[blankIndex]]; blankIndex=pick;
+  }
+  renderBoard();
+}
+function checkWin(){
+  if(tiles.every((v,i)=>v===(i===8?0:i+1))){
+    puzzleMsg.textContent='Solved! 🎉'; revealCard.classList.add('show'); launchConfetti(); playChime([392,523,659,784]);
+  }
+}
+function hint(){ puzzleMsg.textContent=currentImage?"Look for matching edges in the picture — you've got this 💛":'Upload her photo above to make this puzzle personal!'; }
+function lockPuzzleUpload(){
+  if(puzzleUploadBtn.isConnected) puzzleUploadBtn.remove();
+  if(puzzleInput.isConnected) puzzleInput.remove();
+  puzzleWarning.style.display='none'; puzzleNote.style.display='block';
+}
+
+async function initPuzzlePhotoCloud(){
+  if(!firebaseReady){ renderBoard(); return; }
+  try{
+    const snap=await cloudDB.ref(PUZZLE_DB).once('value');
+    const saved=snap.val();
+    if(saved && saved.url){ currentImage=saved.url; tiles=[1,2,3,4,5,6,7,8,0]; shuffle(); lockPuzzleUpload(); return; }
+  }catch(err){ console.error('Puzzle load failed:',err); }
+  renderBoard();
+}
+
+puzzleInput.addEventListener('change',async e=>{
+  const file=e.target.files[0];
+  if(!file) return;
+  if(!requireCloud()){ puzzleInput.value=''; return; }
+  try{
+    const existing=await cloudDB.ref(PUZZLE_DB).once('value');
+    if(existing.exists()){ currentImage=existing.val().url; tiles=[1,2,3,4,5,6,7,8,0]; shuffle(); lockPuzzleUpload(); return; }
+    const ok=confirm('This is your ONE and only puzzle photo. Once saved, every device will see it and it cannot be replaced. Continue?');
+    if(!ok){ puzzleInput.value=''; return; }
+    const optimized=await compressImage(file);
+    const url=await uploadImageToCloud(optimized,`${CLOUD_PATH}/puzzle/photo.jpg`);
+    await cloudDB.ref(PUZZLE_DB).transaction(current=>current===null?{url,createdAt:firebase.database.ServerValue.TIMESTAMP}:undefined);
+    const finalSnap=await cloudDB.ref(PUZZLE_DB).once('value');
+    currentImage=finalSnap.val().url; tiles=[1,2,3,4,5,6,7,8,0]; renderBoard(); shuffle(); lockPuzzleUpload();
+  }catch(err){
+    console.error(err);
+    alert('Could not save the puzzle photo to the cloud. Check your Firebase setup and Storage/Database rules.');
+  }
+});
+document.getElementById('shuffleBtn').addEventListener('click',shuffle);
+document.getElementById('solveHintBtn').addEventListener('click',hint);
+
+/* Start all cloud photo listeners after anonymous authentication succeeds. */
+window.startCloudSync=async function(){
+  await Promise.all([initForeverPhotoCloud(),initGalleryCloud(),initPuzzlePhotoCloud()]);
+};
+if(firebaseReady) window.startCloudSync();
+
+/* ---------------- MEMORY MATCH GAME ---------------- */
+(function memoryGame(){
+  const grid=document.getElementById('memoryGrid');
+  const movesEl=document.getElementById('memoryMoves');
+  const pairsEl=document.getElementById('memoryPairs');
+  const msgEl=document.getElementById('memoryMsg');
+  const resetBtn=document.getElementById('memoryResetBtn');
+  if(!grid) return;
+  const icons=['💖','🌹','💌','🎂','🌙','✨'];
+  let cards=[], flipped=[], matched=0, moves=0, lock=false;
+
+  function shuffleArr(arr){
+    for(let i=arr.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [arr[i],arr[j]]=[arr[j],arr[i]];
+    }
+    return arr;
+  }
+
+  function build(){
+    grid.innerHTML='';
+    flipped=[]; matched=0; moves=0; lock=false;
+    movesEl.textContent='0'; pairsEl.textContent='0'; msgEl.textContent='';
+    cards=shuffleArr([...icons,...icons]);
+    cards.forEach((icon,idx)=>{
+      const card=document.createElement('div');
+      card.className='memory-card';
+      card.dataset.icon=icon;
+      card.dataset.index=idx;
+      card.innerHTML=`
+        <div class="memory-card-inner">
+          <div class="memory-face memory-front"></div>
+          <div class="memory-face memory-back">${icon}</div>
+        </div>`;
+      card.addEventListener('click',()=>flipCard(card));
+      grid.appendChild(card);
+    });
+  }
+
+  function flipCard(card){
+    if(lock || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+    card.classList.add('flipped');
+    flipped.push(card);
+    if(flipped.length===2){
+      moves++; movesEl.textContent=moves;
+      lock=true;
+      const [a,b]=flipped;
+      if(a.dataset.icon===b.dataset.icon){
+        a.classList.add('matched'); b.classList.add('matched');
+        matched++; pairsEl.textContent=matched;
+        playChime([659,880]);
+        flipped=[]; lock=false;
+        if(matched===icons.length){
+          msgEl.textContent=`Solved in ${moves} moves — you know us so well 💛`;
+          launchConfetti();
+        }
+      } else {
+        setTimeout(()=>{
+          a.classList.remove('flipped'); b.classList.remove('flipped');
+          flipped=[]; lock=false;
+        },800);
+      }
+    }
+  }
+  resetBtn.addEventListener('click',build);
+  build();
+})();
+
+/* ---------------- CATCH THE HEARTS GAME ---------------- */
+(function catchGame(){
+  const stage=document.getElementById('catchStage');
+  const overlay=document.getElementById('catchOverlay');
+  const startBtn=document.getElementById('catchStartBtn');
+  const scoreEl=document.getElementById('catchScore');
+  const timeEl=document.getElementById('catchTime');
+  if(!stage) return;
+  const goodItems=['💗','💖'];
+  const badItem='💔';
+  let score=0, timeLeft=30, spawnTimer=null, countdownTimer=null, running=false;
+
+  function spawnItem(){
+    if(!running) return;
+    const el=document.createElement('div');
+    el.className='catch-item';
+    const isBad=Math.random()<0.28;
+    el.textContent=isBad ? badItem : goodItems[Math.floor(Math.random()*goodItems.length)];
+    const stageW=stage.clientWidth;
+    el.style.left=(Math.random()*(stageW-30))+'px';
+    const fallDuration=2.6+Math.random()*1.6;
+    el.style.animationDuration=fallDuration+'s';
+    el.addEventListener('click',()=>{
+      if(!running) return;
+      if(isBad){
+        score=Math.max(0,score-2);
+        playChime([220]);
+      } else {
+        score+=1;
+        playChime([784,988]);
+      }
+      scoreEl.textContent=score;
+      el.remove();
+    });
+    stage.appendChild(el);
+    setTimeout(()=>{ if(el.parentNode) el.remove(); }, fallDuration*1000+50);
+  }
+
+  function startGame(){
+    if(running) return;
+    running=true;
+    score=0; timeLeft=30;
+    scoreEl.textContent='0'; timeEl.textContent='30';
+    overlay.style.display='none';
+    stage.querySelectorAll('.catch-item').forEach(el=>el.remove());
+    spawnTimer=setInterval(spawnItem, 650);
+    countdownTimer=setInterval(()=>{
+      timeLeft--;
+      timeEl.textContent=timeLeft;
+      if(timeLeft<=0) endGame();
+    },1000);
+  }
+
+  function endGame(){
+    running=false;
+    clearInterval(spawnTimer);
+    clearInterval(countdownTimer);
+    stage.querySelectorAll('.catch-item').forEach(el=>el.remove());
+    let line='Every heart you caught was worth it 💛';
+    if(score>=20) line='Wow — a heart-catching champion! She\'d be proud 🏆';
+    else if(score>=10) line='Sweet score! Just like you two 💕';
+    overlay.innerHTML=`<p><b style="color:var(--gold);font-size:1.2rem;">Final score: ${score}</b><br>${line}</p>
+      <button class="upload-btn" id="catchStartBtn2">↻ Play Again</button>`;
+    overlay.style.display='flex';
+    launchConfetti();
+    document.getElementById('catchStartBtn2').addEventListener('click', startGame);
+  }
+
+  startBtn.addEventListener('click', startGame);
+})();
+
+/* ---------------- LOVE QUIZ ---------------- */
+(function loveQuiz(){
+  const progressEl=document.getElementById('quizProgress');
+  const questionEl=document.getElementById('quizQuestion');
+  const optionsEl=document.getElementById('quizOptions');
+  const resultEl=document.getElementById('quizResult');
+  const cardEl=document.getElementById('quizCard');
+  if(!cardEl) return;
+
+  const questions=[
+    { q:"What flower is the classic symbol of love and romance?", options:["Sunflower","Rose","Tulip","Daisy"], correct:1 },
+    { q:"How many chambers does the human heart have?", options:["2","3","4","5"], correct:2 },
+    { q:"In folklore, why is the ring worn on the fourth finger?", options:["It's the strongest finger","A vein was believed to lead straight to the heart","It's the easiest to reach","No particular reason"], correct:1 },
+    { q:"What's often called the 'love hormone'?", options:["Adrenaline","Oxytocin","Melatonin","Cortisol"], correct:1 },
+    { q:"Which of these is a well-known symbol for eternal love?", options:["An infinity sign","A square","A triangle","A dotted line"], correct:0 }
+  ];
+  let current=0, score=0;
+
+  function renderQuestion(){
+    const item=questions[current];
+    progressEl.textContent=`Question ${current+1} of ${questions.length}`;
+    questionEl.textContent=item.q;
+    optionsEl.innerHTML='';
+    item.options.forEach((opt,idx)=>{
+      const btn=document.createElement('button');
+      btn.className='quiz-option';
+      btn.textContent=opt;
+      btn.addEventListener('click',()=>selectOption(btn,idx));
+      optionsEl.appendChild(btn);
+    });
+  }
+
+  function selectOption(btn,idx){
+    const item=questions[current];
+    const allBtns=optionsEl.querySelectorAll('.quiz-option');
+    allBtns.forEach(b=>b.disabled=true);
+    if(idx===item.correct){
+      btn.classList.add('correct');
+      score++;
+      playChime([659,880]);
+    } else {
+      btn.classList.add('wrong');
+      allBtns[item.correct].classList.add('correct');
+      playChime([300]);
+    }
+    setTimeout(()=>{
+      current++;
+      if(current<questions.length){ renderQuestion(); }
+      else { showResult(); }
+    },900);
+  }
+
+  function showResult(){
+    cardEl.style.display='none';
+    let line='Every answer led back to love — just like everything else does 💛';
+    if(score===questions.length) line='Perfect score! Just like the two of you 💫';
+    else if(score>=questions.length-1) line='So close to perfect — pretty impressive!';
+    resultEl.innerHTML=`<div class="score">You scored ${score} / ${questions.length}</div><p>${line}</p>
+      <button class="ghost-btn" id="quizRetryBtn" style="margin-top:14px;">Try Again</button>`;
+    resultEl.style.display='block';
+    launchConfetti();
+    document.getElementById('quizRetryBtn').addEventListener('click',()=>{
+      current=0; score=0;
+      resultEl.style.display='none';
+      cardEl.style.display='block';
+      renderQuestion();
+    });
+  }
+
+  renderQuestion();
+})();
+
+/* ---------------- SCRATCH CARD ---------------- */
+(function scratchCard(){
+  const canvas=document.getElementById('scratchCanvas');
+  const hint=document.getElementById('scratchHint');
+  const resetBtn=document.getElementById('scratchResetBtn');
+  if(!canvas) return;
+  const sctx=canvas.getContext('2d');
+  const GRID=24;
+  let scratchedCells, totalCells=GRID*GRID, revealed=false;
+
+  function sizeCanvas(){
+    const rect=canvas.getBoundingClientRect();
+    canvas.width=rect.width;
+    canvas.height=rect.height;
+    drawFoil();
+  }
+  function drawFoil(){
+    revealed=false;
+    scratchedCells=new Set();
+    canvas.style.opacity='1';
+    canvas.style.pointerEvents='auto';
+    const grad=sctx.createLinearGradient(0,0,canvas.width,canvas.height);
+    grad.addColorStop(0,'#f4d58d');
+    grad.addColorStop(0.5,'#e8c874');
+    grad.addColorStop(1,'#f4d58d');
+    sctx.globalCompositeOperation='source-over';
+    sctx.fillStyle=grad;
+    sctx.fillRect(0,0,canvas.width,canvas.height);
+    sctx.fillStyle='rgba(42,31,16,.6)';
+    sctx.font='600 16px Poppins, sans-serif';
+    sctx.textAlign='center';
+    sctx.textBaseline='middle';
+    sctx.fillText('✨ Scratch Me ✨', canvas.width/2, canvas.height/2);
+  }
+
+  function scratchAt(x,y){
+    if(revealed) return;
+    sctx.globalCompositeOperation='destination-out';
+    sctx.beginPath();
+    sctx.arc(x,y,20,0,Math.PI*2);
+    sctx.fill();
+    const gx=Math.floor((x/canvas.width)*GRID);
+    const gy=Math.floor((y/canvas.height)*GRID);
+    scratchedCells.add(gx+'-'+gy);
+    const pct=scratchedCells.size/totalCells;
+    if(pct>0.55){
+      revealed=true;
+      canvas.style.transition='opacity .6s ease';
+      canvas.style.opacity='0';
+      canvas.style.pointerEvents='none';
+      hint.textContent='Revealed 💛';
+      launchConfetti();
+      playChime([523,659,784]);
+    }
+  }
+
+  function getPos(e){
+    const rect=canvas.getBoundingClientRect();
+    const cx=(e.touches ? e.touches[0].clientX : e.clientX)-rect.left;
+    const cy=(e.touches ? e.touches[0].clientY : e.clientY)-rect.top;
+    return {x:cx,y:cy};
+  }
+  let scratching=false;
+  canvas.addEventListener('pointerdown',(e)=>{ scratching=true; const p=getPos(e); scratchAt(p.x,p.y); });
+  canvas.addEventListener('pointermove',(e)=>{ if(scratching){ const p=getPos(e); scratchAt(p.x,p.y); } });
+  window.addEventListener('pointerup',()=>{ scratching=false; });
+  canvas.addEventListener('pointerleave',()=>{});
+
+  resetBtn.addEventListener('click',()=>{
+    hint.textContent='Scratch away the gold to reveal your message...';
+    canvas.style.transition='none';
+    drawFoil();
+  });
+
+  sizeCanvas();
+  window.addEventListener('resize', sizeCanvas);
+})();
+
+/* ---------------- LOVE NOTE GENERATOR ---------------- */
+const notes=[
+  "You are, hands down, the best part of my everyday.",
+  "Loving you feels like the easiest thing I've ever done.",
+  "You make ordinary Tuesdays feel like something worth celebrating.",
+  "Wherever you are, that's my favourite place to be.",
+  "You're prettier than every sunset I've ever tried to describe to you.",
+  "I fall for you a little more every single day.",
+  "You're my favourite notification, my favourite hello, my favourite person.",
+  "Happy Birthday to the reason my heart smiles for no reason at all."
+];
+const noteBox=document.getElementById('noteBox');
+document.getElementById('noteBtn').addEventListener('click',()=>{
+  noteBox.style.opacity=0;
+  setTimeout(()=>{
+    noteBox.textContent = notes[Math.floor(Math.random()*notes.length)];
+    noteBox.style.opacity=1;
+  },200);
+});
+
+/* ---------------- LOVE METER ---------------- */
+const loveHeart=document.getElementById('loveHeart');
+const loveCount=document.getElementById('loveCount');
+const loveBarFill=document.getElementById('loveBarFill');
+let taps=0;
+const loveMessages=[
+  "keep going...","more...","still counting...","it just keeps growing...",
+  "okay this might be infinite...","yep, infinite confirmed 💫"
+];
+loveHeart.addEventListener('click',()=>{
+  taps++;
+  loveBarFill.style.width=Math.min(taps*4,100)+'%';
+  if(taps>=25){
+    loveCount.textContent="How much I love you: immeasurable 💞 (and counting)";
+  } else {
+    const msgIndex=Math.min(Math.floor(taps/4),loveMessages.length-1);
+    loveCount.textContent=`Taps: ${taps} — ${loveMessages[msgIndex]}`;
+  }
+  loveHeart.style.transform='scale(1.3)';
+  setTimeout(()=>loveHeart.style.transform='scale(1)',120);
+  if(taps%3===0) playChime([659,784]);
+});
+
+/* ---------------- CANDLES ---------------- */
+const candlesWrap=document.getElementById('candles');
+const candlesMsg=document.getElementById('candlesMsg');
+const TOTAL_CANDLES=8;
+let litCount=0;
+for(let i=0;i<TOTAL_CANDLES;i++){
+  const c=document.createElement('div');
+  c.className='candle';
+  c.addEventListener('click',()=>{
+    if(c.classList.contains('lit')) return;
+    c.classList.add('lit');
+    litCount++;
+    playChime([440+litCount*20]);
+    if(litCount===TOTAL_CANDLES){
+      candlesMsg.textContent='Every wish is lit — may they all come true for you, Nandu 💫';
+      launchConfetti();
+    } else {
+      candlesMsg.textContent=litCount+' of '+TOTAL_CANDLES+' wishes lit for her...';
+    }
+  });
+  candlesWrap.appendChild(c);
+}
+
+/* ---------------- OUR SONG (one-time, permanent) ---------------- */
+const SONG_KEY='nanduSongData';
+const SONG_NAME_KEY='nanduSongName';
+const audioInput=document.getElementById('audioInput');
+const audioPlayer=document.getElementById('audioPlayer');
+const playPauseBtn=document.getElementById('playPauseBtn');
+const vinyl=document.getElementById('vinyl');
+const songName=document.getElementById('songName');
+const songUploadBtn=document.getElementById('songUploadBtn');
+const songWarning=document.getElementById('songWarning');
+const songNote=document.getElementById('songNote');
+
+function lockSongUpload(){
+  songUploadBtn.remove();
+  audioInput.remove();
+  songWarning.style.display='none';
+  songNote.style.display='block';
+}
+(function initSong(){
+  try{
+    const savedData=localStorage.getItem(SONG_KEY);
+    if(savedData){
+      audioPlayer.src=savedData;
+      songName.textContent=localStorage.getItem(SONG_NAME_KEY) || 'Our Song 🎵';
+      lockSongUpload();
+    }
+  }catch(err){ /* storage unavailable, ignore */ }
+})();
+
+audioInput.addEventListener('change',(e)=>{
+  const file=e.target.files[0];
+  if(!file) return;
+  if(localStorage.getItem(SONG_KEY)){ return; } // already sealed
+  const ok=confirm("This is your ONE and only upload for your song — once chosen, it's saved here permanently and can't be swapped. Continue?");
+  if(!ok){ audioInput.value=''; return; }
+  const reader=new FileReader();
+  reader.onload=(ev)=>{
+    const dataUrl=ev.target.result;
+    audioPlayer.src=dataUrl;
+    songName.textContent=file.name;
+    try{
+      localStorage.setItem(SONG_KEY, dataUrl);
+      localStorage.setItem(SONG_NAME_KEY, file.name);
+    }catch(err){
+      songName.textContent=file.name+' (playable now, but too large to save permanently)';
+    }
+    lockSongUpload();
+  };
+  reader.readAsDataURL(file);
+});
+playPauseBtn.addEventListener('click',()=>{
+  if(!audioPlayer.src){ songName.textContent="Upload a song first 🎵"; return; }
+  if(audioPlayer.paused){
+    audioPlayer.play();
+    playPauseBtn.textContent='❚❚';
+    vinyl.classList.add('spinning');
+  } else {
+    audioPlayer.pause();
+    playPauseBtn.textContent='▶';
+    vinyl.classList.remove('spinning');
+  }
+});
+
+/* ---------------- CONFETTI (squares + hearts) ---------------- */
+const canvas=document.getElementById('confetti');
+const ctx=canvas.getContext('2d');
+function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+resizeCanvas();
+window.addEventListener('resize',resizeCanvas);
+function launchConfetti(){
+  const colors=['#ff7fa3','#f4d58d','#ffd9e6','#c86b8f','#fff5d9'];
+  const particles=Array.from({length:130}).map(()=>({
+    x:Math.random()*canvas.width,
+    y:-20-Math.random()*canvas.height*0.3,
+    r:4+Math.random()*5,
+    color:colors[Math.floor(Math.random()*colors.length)],
+    vy:2+Math.random()*3,
+    vx:-1.5+Math.random()*3,
+    rot:Math.random()*360,
+    vr:-6+Math.random()*12,
+    heart:Math.random()<0.25
+  }));
+  let frame=0;
+  function animate(){
+    frame++;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr;
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.rot*Math.PI/180);
+      if(p.heart){
+        ctx.font=(p.r*3)+'px serif';
+        ctx.fillStyle=p.color;
+        ctx.fillText('❤',0,0);
+      } else {
+        ctx.fillStyle=p.color;
+        ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*0.6);
+      }
+      ctx.restore();
+    });
+    if(frame<210){
+      requestAnimationFrame(animate);
+    } else {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+    }
+  }
+  animate();
+}
+
+/* ---------------- FIREWORKS FINALE ---------------- */
+let fireworksActive=false;
+const fireworksMessage=document.getElementById('fireworks-message');
+function launchFireworks(){
+  if(fireworksActive) return;
+  fireworksActive=true;
+  fireworksMessage.classList.add('show');
+  const colors=['#ff7fa3','#f4d58d','#ffd9e6','#c86b8f','#8fd9ff','#c6ff9f'];
+  let bursts=[];
+  let particles=[];
+  function spawnBurst(){
+    const bx=canvas.width*(0.2+Math.random()*0.6);
+    const by=canvas.height*(0.15+Math.random()*0.35);
+    const color=colors[Math.floor(Math.random()*colors.length)];
+    const count=40+Math.floor(Math.random()*20);
+    for(let i=0;i<count;i++){
+      const angle=(Math.PI*2*i)/count;
+      const speed=1.5+Math.random()*2.5;
+      particles.push({
+        x:bx,y:by,
+        vx:Math.cos(angle)*speed,
+        vy:Math.sin(angle)*speed,
+        life:0, maxLife:50+Math.random()*20,
+        color
+      });
+    }
+    playChime([440+Math.random()*300]);
+  }
+  let elapsed=0;
+  const burstInterval=setInterval(()=>{ spawnBurst(); },500);
+  function animateFireworks(){
+    elapsed++;
+    ctx.fillStyle='rgba(11,17,48,0.18)';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy; p.vy+=0.03; p.life++;
+      const alpha=Math.max(0,1-p.life/p.maxLife);
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,2,0,Math.PI*2);
+      ctx.globalAlpha=alpha;
+      ctx.fillStyle=p.color;
+      ctx.fill();
+      ctx.globalAlpha=1;
+    });
+    particles=particles.filter(p=>p.life<p.maxLife);
+    if(elapsed<260){
+      requestAnimationFrame(animateFireworks);
+    } else {
+      clearInterval(burstInterval);
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      fireworksActive=false;
+      fireworksMessage.classList.remove('show');
+    }
+  }
+  animateFireworks();
+}
+document.getElementById('fireworksBtn').addEventListener('click',launchFireworks);
+</script>
+</body>
+</html>
